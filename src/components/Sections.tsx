@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, ArrowRight, Camera } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { events } from '../data/events'
+import { useEventCalendar } from '../hooks/useEventCalendar'
+import { EventCard } from './EventCard'
 import { members } from '../data/members'
 import { proofPlaceholders } from '../data/partners'
 import { MediaFrame } from './MediaFrame'
@@ -31,7 +32,24 @@ export function Worlds() { return <section className="worlds section-pad"><div c
 
 export function InMotion() { return <section className="motion-section"><div className="motion-head section-pad"><div className="section-index light">04 / EL IN MOTION</div><h2 className="section-title light">THIS IS <em>EL.</em></h2><p>LOUD. QUIET. AWKWARD.<br />UNPLANNED. REAL.</p></div><div className="marquee" aria-hidden="true"><div>COME SEE FOR YOURSELF — COME SEE FOR YOURSELF — COME SEE FOR YOURSELF — </div></div><div className="filmstrip">{['03:12 PM / FIRST HELLO','08:47 PM / NO SMALL TALK','11:06 PM / ONE MORE SONG','12:21 AM / SEE YOU NEXT WEEK'].map((x,i)=><MediaFrame key={x} label={x} position={`${12+i*25}% center`} />)}</div></section> }
 
-export function Events() { return <section id="events" className="events section-pad"><div className="events-header"><div><div className="section-index">05 / WHAT'S ON</div><h2 className="section-title">UP NEXT<br /><em>IN DALIAN.</em></h2></div><p>Dates and venues are announced through EL channels. These sample listings are ready to be replaced with confirmed events.</p></div><div className="event-list">{events.map((event) => <article className={`event event--${event.tone}`} key={event.day}><div className="event-date"><strong>{event.day}</strong><span>{event.date}</span></div><div><small>{event.category}</small><h3>{event.title}</h3><p>{event.description}</p></div><div className="event-location">{event.location}</div><a href="#join" aria-label={`Details for ${event.title}`}><ArrowDownRight /></a></article>)}</div></section> }
+export function Events() {
+  const { upcoming } = useEventCalendar()
+
+  return (
+    <section id="events" className="section-pad events-preview" aria-labelledby="events-preview-title">
+      <div className="events-preview-header">
+        <div>
+          <div className="section-index">05 / WHAT'S ON</div>
+          <h2 id="events-preview-title" className="section-title">UP NEXT<br /><em>IN DALIAN.</em></h2>
+        </div>
+        <Link to="/events" className="text-link">VIEW EVENT CALENDAR <ArrowDownRight size={17} aria-hidden="true" /></Link>
+      </div>
+      {upcoming.length > 0
+        ? upcoming.slice(0, 2).map(event => <EventCard key={event.id} event={event} />)
+        : <p>No upcoming events yet. Check back for new dates.</p>}
+    </section>
+  )
+}
 
 export function Impact() { return <section className="impact section-pad"><div className="section-index">06 / BEYOND OURSELVES</div><motion.div {...reveal} className="impact-copy"><h2>A COMMUNITY<br />SHOULD <em>MATTER.</em></h2><div><p>EL brings people together. We also want that energy to travel outward—to local projects, volunteer work and the city we call home.</p><p className="hand-note">Influence is more interesting when you share it.</p></div></motion.div></section> }
 
