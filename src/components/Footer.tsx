@@ -1,2 +1,18 @@
+import { Link } from 'react-router-dom'
+import { contactEmail, navigationLinks } from '../data/navigation'
 import { Wordmark } from './Wordmark'
-export function Footer() { return <footer className="footer"><Wordmark light /><p>ENGLISH LOUNGE / 易言<br />DALIAN, CHINA</p><p>PEOPLE. CULTURE.<br />NEW PERSPECTIVES.</p><p>© {new Date().getFullYear()} EL<br />STAY CURIOUS.</p></footer> }
+
+export function Footer() {
+  return <footer className="el-footer">
+    <div className="el-wrap el-footer-inner">
+      <div><Wordmark /><p>Dalian, China</p></div>
+      <nav aria-label="Footer navigation">
+        {navigationLinks.map(([label, href]) => <Link key={href} to={href}>{label}</Link>)}
+      </nav>
+      <div className="el-footer-contact">
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        <p>© {new Date().getFullYear()} English Lounge</p>
+      </div>
+    </div>
+  </footer>
+}

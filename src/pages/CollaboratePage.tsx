@@ -1,13 +1,25 @@
 import { PageHero } from '../components/PageHero'
 import { Collaborate, FinalCTA, SocialProof } from '../components/Sections'
 
+const collaborators = [
+  ['Brands and venues', 'Give people a reason to visit a space or experience a brand together.'],
+  ['Artists and creators', 'Bring a creative idea into the room and invite people to take part.'],
+  ['Cultural organizations', 'Make space for people to encounter new ideas and perspectives.'],
+  ['International projects', 'Find an audience in Dalian for a project that crosses borders.'],
+]
+
 export function CollaboratePage() {
   return <>
-    <PageHero issue="04 / COLLABORATE" eyebrow="AN OPEN INVITATION" title={<>MAKE<br />SOMETHING<br /><em>UNEXPECTED.</em></>} intro="For brands, artists, venues and organizations with a point of view—and an idea worth putting into the world." accent="red" imagePosition="82% center" />
-    <section className="collab-brief section-pad">
-      <div className="section-index">WHO WE WORK WITH</div>
-      <div className="collab-brief-grid">
-        {['BRANDS / VENUES', 'ARTISTS / CREATORS', 'CULTURAL ORGANIZATIONS', 'INTERNATIONAL PROJECTS'].map((item, i) => <article key={item}><span>0{i + 1}</span><h2>{item}</h2><p>Bring the idea. EL brings a living, curious community and a distinct cultural point of view.</p></article>)}
+    <PageHero label="Collaborate" title={<>Make something <em>unexpected.</em></>}
+      intro="For brands, artists, venues, and organizations with a point of view and an idea worth sharing."
+      artwork="hero" action={{ text: 'Work with us', to: '#collaborate' }} />
+    <section className="el-wrap el-panel" aria-labelledby="collaborators-title">
+      <h2 className="el-title" id="collaborators-title">Who we <em>work with.</em></h2>
+      <div className="el-columns el-columns--two el-panel-list">
+        {collaborators.map(([title, description]) => <article key={title}>
+          <h3 className="el-subtitle">{title}</h3>
+          <p>{description}</p>
+        </article>)}
       </div>
     </section>
     <Collaborate />

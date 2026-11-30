@@ -10,11 +10,19 @@ const titles: Record<string, string> = {
 }
 
 export function RouteEffects() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   useEffect(() => {
     document.title = titles[pathname] ?? 'English Lounge / 易言'
-    if (hash) requestAnimationFrame(() => document.querySelector(hash)?.scrollIntoView())
-    else window.scrollTo({ top: 0 })
-  }, [pathname, hash])
+    const frame = requestAnimationFrame(() => {
+      const target = hash ? document.getElementById(hash.slice(1)) : null
+      if (target) {
+        target.focus({ preventScroll: true })
+        target.scrollIntoView()
+      } else {
+        window.scrollTo({ top: 0 })
+      }
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [pathname, hash, key])
   return null
 }

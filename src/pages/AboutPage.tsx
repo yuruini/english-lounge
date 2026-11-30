@@ -3,7 +3,9 @@ import { About, FinalCTA, Impact, SocialProof } from '../components/Sections'
 
 export function AboutPage() {
   return <>
-    <PageHero issue="03 / ABOUT" eyebrow="MADE IN DALIAN" title={<>LANGUAGE<br />WAS ONLY<br /><em>THE START.</em></>} intro="EL began with a simple instinct: the most interesting part of language is who it lets you meet." accent="ink" imagePosition="12% center" />
+    <PageHero label="About" title={<>Language was <em>only the start.</em></>}
+      intro="EL began with a simple instinct. The most interesting part of language is who it lets you meet."
+      artwork="conversations" action={{ text: 'Read our story', to: '#about' }} />
     <About />
     <Impact />
     <SocialProof />
