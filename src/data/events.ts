@@ -99,7 +99,11 @@ export function groupEventsByMonth(events: CalendarEvent[]) {
   return [...months.values()]
 }
 
+export function isMajorEvent(event: CalendarEvent) {
+  return event.status !== 'cancelled' && event.category !== 'regular' &&
+    (event.major ?? (event.category === 'monthly' || event.category === 'special'))
+}
+
 export function findNextMajorEvent(events: CalendarEvent[]) {
-  return events.find(event => event.status !== 'cancelled' && event.category !== 'regular' &&
-    (event.major ?? (event.category === 'monthly' || event.category === 'special')))
+  return events.find(isMajorEvent)
 }
