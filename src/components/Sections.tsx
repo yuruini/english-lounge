@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { events } from '../data/events'
 import { members } from '../data/members'
 import { contactEmail } from '../data/navigation'
 import { proofPlaceholders } from '../data/partners'
@@ -54,30 +53,6 @@ export function InMotion() {
         <p className="el-lead">Loud, quiet, awkward, unplanned, and real.</p>
       </div>
       <EditorialImage kind="conversations" />
-    </div>
-  </section>
-}
-
-export function Events() {
-  return <section id="events" className="el-wrap el-panel" aria-labelledby="events-title" tabIndex={-1}>
-    <div className="el-split">
-      <div>
-        <p className="el-kicker">What’s on</p>
-        <h2 className="el-title" id="events-title">Up next <em>in Dalian.</em></h2>
-      </div>
-      <p className="el-lead">These sample listings give you a feel for our events. Dates and venues are announced through EL channels.</p>
-    </div>
-    <div className="el-rows el-panel-list">
-      {events.map((event) => <article className="el-row el-event-row" key={event.day}>
-        <p className="el-kicker">{event.date}</p>
-        <div>
-          <p className="el-kicker">{event.category}</p>
-          <h3 className="el-subtitle">{event.title}</h3>
-          <p>{event.description}</p>
-        </div>
-        <p className="el-event-location">{event.location}</p>
-        <Link className="el-inline-link" to="#join" aria-label={`Ask about ${event.title}`}>Ask about this event</Link>
-      </article>)}
     </div>
   </section>
 }
