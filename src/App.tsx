@@ -4,6 +4,7 @@ import { Footer } from './components/Footer'
 import { RouteEffects } from './components/RouteEffects'
 import { HomePage } from './pages/HomePage'
 import { EventsPage } from './pages/EventsPage'
+import { HighlightsPage } from './pages/HighlightsPage'
 import { CommunityPage } from './pages/CommunityPage'
 import { AboutPage } from './pages/AboutPage'
 import { CollaboratePage } from './pages/CollaboratePage'
@@ -18,6 +19,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/events" element={<EventsPage />} />
+        <Route path="/highlights" element={<HighlightsPage />} />
         <Route path="/community" element={<CommunityPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/collaborate" element={<CollaboratePage />} />

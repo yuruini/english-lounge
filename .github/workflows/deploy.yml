@@ -26,6 +26,10 @@ jobs:
           VITE_BASE_PATH: /english-lounge/
       - name: Add SPA fallback for direct page links
         run: cp dist/index.html dist/404.html
+      - name: Add direct entry for Highlights
+        run: |
+          mkdir -p dist/highlights
+          cp dist/index.html dist/highlights/index.html
       - uses: actions/configure-pages@v5
         with:
           enablement: true

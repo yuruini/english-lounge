@@ -58,3 +58,34 @@ When the regular venue, time, or details link changes permanently, end the old s
 GitHub Pages serves static files. An authorized WeChat Official Account integration would need a server-side job with the appropriate API permissions, private credential storage, and allowlisted egress. That job could export public data for the Pages build. The current workflow uses a standard GitHub-hosted runner, which GitHub recommends against using for IP allowlists. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) · [Tencent Cloud Official Account API guide](https://cloud.tencent.com/document/product/1301/126229) · [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 
 The account's API permissions and coverage of its existing articles could not be verified. Even with article access, a reliable import would require a structured editorial format or a review step for dates, venues, prices, and registration links. The calendar uses the JSON file and supports linking directly to confirmed WeChat articles.
+
+## Update Highlights
+
+Highlights uses the same calendar as Events. It automatically picks the next major event and the two most recent completed major events. Edit [`src/data/highlights.json`](src/data/highlights.json) to add editorial content or pin particular events using their calendar IDs. Cancelled events and IDs that no longer fit the relevant section are skipped, and automatic picks fill any remaining slots.
+
+This example shows the available fields. Use real calendar IDs and confirmed event content when editing.
+
+```json
+{
+  "comingUpId": null,
+  "recentIds": [],
+  "features": {
+    "example-event-id": {
+      "intro": "A short editorial introduction used while the event is upcoming.",
+      "upcomingImage": { "src": "assets/images/event-cover.webp", "alt": "Describe the event cover" },
+      "recap": "A brief account of what happened at the event.",
+      "photo": { "src": "assets/images/event-photo.webp", "alt": "Describe the event photo" },
+      "video": {
+        "src": "assets/videos/event-recap.mp4",
+        "poster": "assets/images/event-video-poster.webp",
+        "captions": "assets/videos/event-recap.en.vtt"
+      }
+    }
+  }
+}
+```
+
+- Set `comingUpId` to an eligible upcoming event ID, or leave it `null` for automatic selection. Add up to two completed major event IDs to `recentIds` in display order, or leave it empty for automatic selection.
+- Add the optional `attendance` field as a confirmed whole-number headcount. Omit it if the count is unavailable.
+- Use approved media. Store optimized WebP photos and web-ready MP4 or WebM clips under `public/assets/`, or use direct public HTTPS URLs. For local files, use paths without the leading slash. Use English WebVTT captions for clips with speech.
+- Upcoming events can use the calendar description and image. Recaps display placeholders for missing photos, text, or video.
