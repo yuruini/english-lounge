@@ -1,15 +1,12 @@
 import { photos } from './photos'
 
-// Use null for a count that has yet to be confirmed.
-export const communityStats: {
-  communityMembers: number | null
-  eventsHosted: number | null
-  foundedYear: number
-} = {
-  communityMembers: null,
-  eventsHosted: null,
-  foundedYear: 2024,
-}
+export const foundedYear = 2024
+
+export const communityStats = [
+  { label: 'People connected', value: '2k+' },
+  { label: 'Events hosted', value: '200+' },
+  { label: 'Volunteer hours', value: '700+' },
+]
 
 export const homepagePhotos = {
   hero: photos.cafeSocial,

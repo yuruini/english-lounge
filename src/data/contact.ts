@@ -1,5 +1,5 @@
 export const contact = {
-  email: 'hello@englishlounge.cn',
+  email: 'yuruini@foxmail.com',
   wechat: {
     officialAccount: '大连易言EL英语角',
     // Add the approved image under public/ and set this to 'assets/images/wechat-contact-qr.png'.
