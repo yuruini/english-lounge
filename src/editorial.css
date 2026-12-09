@@ -314,12 +314,12 @@
 .el-columns--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .el-columns--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-.el-columns > *, .el-row, .el-about-roles > div {
+.el-columns > *, .el-row {
   padding-block: 1rem;
   border-top: 1px solid var(--el-rule);
 }
 
-.el-columns .el-subtitle + p, .el-row h3 + p, .el-about-roles dd {
+.el-columns .el-subtitle + p, .el-row h3 + p {
   margin-top: .35rem;
 }
 
