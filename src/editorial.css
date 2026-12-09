@@ -243,7 +243,6 @@
 .wordmark img {
   width: clamp(6rem, 8vw, 7rem);
   height: auto;
-  mix-blend-mode: multiply;
 }
 
 .el-nav a[aria-current="page"]:not(.el-button) {
