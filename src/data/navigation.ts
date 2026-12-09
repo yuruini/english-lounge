@@ -1,8 +1,8 @@
 export const navigationLinks = [
+  ['About', '/about'],
   ['Events', '/events'],
   ['Highlights', '/highlights'],
   ['Community', '/community'],
-  ['About', '/about'],
   ['Collaborate', '/collaborate'],
 ] as const
 

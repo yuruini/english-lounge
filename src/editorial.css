@@ -3,9 +3,12 @@
   --el-cream: #f8f4ea;
   --el-taupe: #ebe3d4;
   --el-clay: #bf704f;
+  --el-clay-deep: #8a422d;
+  --el-clay-dark: #68311f;
   --el-mist: #b6c7d4;
   --el-text: #414854;
   --el-rule: #c9c4b9;
+  --el-button-radius: 1.5rem 1.5rem 1.5rem .45rem;
 }
 
 .el-home, .el-header, .el-footer {
@@ -21,6 +24,22 @@
 .el-home :focus-visible, .el-header :focus-visible, .el-footer :focus-visible {
   outline-color: var(--red);
 }
+
+.el-skip-link {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: .75rem;
+  inset-inline-start: var(--pad);
+  padding: .65rem 1rem;
+  border-radius: var(--el-button-radius);
+  background: var(--el-blue);
+  color: var(--el-cream);
+  font-weight: 700;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.el-skip-link:focus { transform: none; }
+#main-content:focus { outline: none; }
 
 .el-header { border-bottom: 1px solid var(--el-rule); }
 .el-header-inner, .el-nav {
@@ -40,15 +59,17 @@
   align-items: center;
   justify-content: center;
   min-height: 3rem;
-  padding: .7rem 1.4rem;
-  background: var(--el-blue);
+  padding: .7rem 1.35rem;
+  background: var(--el-clay-deep);
   color: var(--el-cream);
   font-weight: 700;
   font-size: .9375rem;
   border: 1px solid transparent;
+  border-radius: var(--el-button-radius);
+  text-align: center;
 }
 
-.el-button:hover { background: var(--red); }
+.el-button:hover { background: var(--el-clay-dark); }
 .el-nav .el-button { min-height: 44px; }
 
 .el-hero {
@@ -226,17 +247,21 @@
 .el-header .wordmark, .el-footer .wordmark { min-height: 44px; }
 
 @media (max-width: 760px) {
-  .el-header-inner { min-height: 4.25rem; flex-wrap: wrap; gap: 0; }
+  .el-header-inner { min-height: 4.25rem; flex-wrap: wrap; gap: 0; padding-block: .75rem; }
   .el-menu-toggle {
     display: flex;
     align-items: center;
     min-height: 44px;
     gap: .4rem;
+    padding-inline: .8rem;
+    border: 1px solid var(--el-rule);
+    border-radius: var(--el-button-radius);
     font-size: .9375rem;
     font-weight: 700;
   }
+  .el-menu-toggle:hover, .el-menu-toggle[aria-expanded="true"] { background: var(--el-taupe); }
   .el-nav { display: none; }
-  .el-nav.is-open { display: grid; justify-content: stretch; width: 100%; gap: 0; padding-bottom: 1rem; }
+  .el-nav.is-open { display: grid; justify-content: stretch; width: 100%; gap: 0; padding-bottom: .25rem; }
   .el-nav a:not(.el-button) { border-top: 1px solid var(--el-rule); }
   .el-nav .el-button { justify-self: start; margin-top: .5rem; }
   .el-hero, .el-about-inner, .el-close-inner { grid-template-columns: 1fr; }
@@ -276,7 +301,9 @@
 }
 
 .el-nav a[aria-current="page"] {
+  color: var(--el-clay-deep);
   text-decoration: underline;
+  text-decoration-thickness: 2px;
   text-underline-offset: .3em;
 }
 

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
 const titles: Record<string, string> = {
@@ -12,14 +12,18 @@ const titles: Record<string, string> = {
 
 export function RouteEffects() {
   const { pathname, hash, key } = useLocation()
+  const previousKey = useRef(key)
   useEffect(() => {
     document.title = titles[pathname.replace(/\/$/, '') || '/'] ?? 'English Lounge / 易言'
     const frame = requestAnimationFrame(() => {
+      const navigated = previousKey.current !== key
+      previousKey.current = key
       const target = hash ? document.getElementById(hash.slice(1)) : null
       if (target) {
         target.focus({ preventScroll: true })
         target.scrollIntoView()
       } else {
+        if (navigated) document.getElementById('main-content')?.focus({ preventScroll: true })
         window.scrollTo({ top: 0 })
       }
     })
