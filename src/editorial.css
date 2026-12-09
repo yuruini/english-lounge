@@ -236,23 +236,14 @@
 }
 
 .wordmark {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: .7rem;
-  width: max-content;
 }
 
-.wordmark > span {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.12em;
-}
-
-.wordmark small {
-  font-size: .55rem;
-  line-height: 1.15;
-  letter-spacing: .12em;
+.wordmark img {
+  width: clamp(6rem, 8vw, 7rem);
+  height: auto;
+  mix-blend-mode: multiply;
 }
 
 .el-nav a[aria-current="page"]:not(.el-button) {
