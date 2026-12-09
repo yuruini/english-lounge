@@ -90,22 +90,33 @@ export function Collaborate() {
 }
 
 export function About() {
-  return <section id="about" className="el-wrap el-panel" aria-labelledby="about-title" tabIndex={-1}>
-    <div className="el-split">
-      <div>
-        <p className="el-kicker">About EL</p>
-        <h2 className="el-title" id="about-title">Made in Dalian. <em>Open to the world.</em></h2>
-      </div>
-      <div className="el-body">
-        <p>English Lounge <span lang="zh-Hans">易言</span> began with a simple instinct. The most interesting part of language is who it lets you meet.</p>
-        <p>Today, EL is a growing cultural community built through regular gatherings, collaborations, and the personalities who keep showing up.</p>
-        <dl className="el-about-roles">
-          <div><dt className="el-kicker">Founder &amp; director</dt><dd>Ruini Yu</dd></div>
-          <div><dt className="el-kicker">Core team and co-hosts</dt><dd>Details coming soon</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
+  return <>
+    <section id="about" className="el-wrap el-panel el-split" aria-labelledby="about-title" tabIndex={-1}>
+      <h2 className="el-title" id="about-title">Our Mission</h2>
+      <p className="el-body">English Lounge brings people in Dalian together across cultures and social circles. We use English as a shared language and create opportunities for people who might never otherwise meet to get to know each other, build friendships, and feel more at home in the city they share.</p>
+    </section>
+    <section className="el-wrap el-panel" aria-labelledby="about-values-title">
+      <h2 className="el-title" id="about-values-title">Our Values</h2>
+      <ul className="el-columns el-columns--two el-panel-list" role="list">
+        <li>
+          <h3 className="el-subtitle">Make room for someone new.</h3>
+          <p>You can come on your own, speak at your own pace, and find a seat at the table.</p>
+        </li>
+        <li>
+          <h3 className="el-subtitle">Stay curious about people.</h3>
+          <p>We ask questions we genuinely want answered and listen when someone sees things differently.</p>
+        </li>
+        <li>
+          <h3 className="el-subtitle">Have fun together.</h3>
+          <p>A good question, a team game, or a shared meal can give strangers a reason to start talking.</p>
+        </li>
+        <li>
+          <h3 className="el-subtitle">Build the community together.</h3>
+          <p>Members shape EL by suggesting topics, hosting games, and helping bring events to life.</p>
+        </li>
+      </ul>
+    </section>
+  </>
 }
 
 export function SocialProof() {
