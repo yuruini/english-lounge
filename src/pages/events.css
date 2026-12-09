@@ -35,8 +35,9 @@
 
 .calendar-filters button {
   min-height: 44px;
-  padding: .55rem .65rem;
+  padding: .55rem .85rem;
   border: 1px solid var(--el-rule);
+  border-radius: 999px;
   background: transparent;
   color: var(--el-blue);
   font-size: .75rem;
@@ -45,13 +46,13 @@
 }
 
 .calendar-filters button:hover {
-  border-color: var(--el-blue);
-  color: var(--el-blue);
+  border-color: var(--el-clay-deep);
+  color: var(--el-clay-deep);
 }
 
 .calendar-filters button[aria-pressed="true"] {
-  border-color: var(--el-blue);
-  background: var(--el-blue);
+  border-color: var(--el-clay-deep);
+  background: var(--el-clay-deep);
   color: var(--el-cream);
 }
 

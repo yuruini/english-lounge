@@ -76,7 +76,7 @@
   background: var(--el-taupe);
 }
 
-.highlights-spotlight-media { align-self: stretch; min-height: 100%; }
+.highlights-spotlight-media { align-self: stretch; width: 100%; }
 
 .highlights-image {
   position: absolute;

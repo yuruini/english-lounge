@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { RouteEffects } from './components/RouteEffects'
@@ -14,8 +14,9 @@ const basename = import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_U
 export default function App() {
   return <BrowserRouter basename={basename}>
     <RouteEffects />
+    <Link className="el-skip-link" to="#main-content" replace>Skip to content</Link>
     <Navbar />
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/events" element={<EventsPage />} />
