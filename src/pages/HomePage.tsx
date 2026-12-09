@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { communityStats, experiences, homepagePhotos } from '../data/homepage'
 import { joinDestination } from '../data/navigation'
-import { EditorialImage } from '../components/EditorialImage'
+import { EditorialImage, heroPhotoSizes } from '../components/EditorialImage'
 import { ClosingSection } from '../components/ClosingSection'
 
 const stats = [
@@ -22,7 +22,7 @@ export function HomePage() {
           <Link className="el-inline-link" to="/events">Explore our events</Link>
         </div>
       </div>
-      <EditorialImage kind="hero" photo={homepagePhotos.hero} priority />
+      <EditorialImage photo={homepagePhotos.hero} sizes={heroPhotoSizes} priority />
     </section>
 
     <section className="el-wrap el-stats" aria-labelledby="stats-title">
@@ -49,7 +49,7 @@ export function HomePage() {
     <section className="el-wrap el-experience" aria-labelledby="experience-title">
       <h2 className="el-title" id="experience-title">The EL <em>experience.</em></h2>
       <div className="el-experience-grid">{experiences.map(({ key, title, description }) => <article key={key}>
-        <EditorialImage kind={key} photo={homepagePhotos[key]} />
+        <EditorialImage photo={homepagePhotos[key]} sizes="(max-width: 760px) 94vw, (max-width: 1440px) 30vw, 425px" />
         <h3>{title}</h3>
         <p>{description}</p>
       </article>)}</div>

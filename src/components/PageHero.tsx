@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { EditorialImage } from './EditorialImage'
+import type { EventPhoto } from '../data/photos'
+import { EditorialImage, heroPhotoSizes } from './EditorialImage'
 
-export function PageHero({ label, title, intro, artwork, action }: {
+export function PageHero({ label, title, intro, photo, action }: {
   label: string
   title: ReactNode
   intro: string
-  artwork: Parameters<typeof EditorialImage>[0]['kind']
+  photo: EventPhoto
   action: { text: string; to: string }
 }) {
   return <section className="el-wrap el-hero el-page-hero" aria-labelledby="page-title">
@@ -18,6 +19,6 @@ export function PageHero({ label, title, intro, artwork, action }: {
         <Link className="el-button" to={action.to}>{action.text}</Link>
       </div>
     </div>
-    <EditorialImage kind={artwork} />
+    <EditorialImage photo={photo} sizes={heroPhotoSizes} priority />
   </section>
 }

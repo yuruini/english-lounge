@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { EventCard } from '../components/EventCard'
 import { PageHero } from '../components/PageHero'
 import { eventCategories, eventTimeZone, findNextMajorEvent, groupEventsByMonth, type CalendarEvent, type EventCategory } from '../data/events'
+import { photos } from '../data/photos'
 import { useEventCalendar } from '../hooks/useEventCalendar'
 
 const monthFormat = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: eventTimeZone })
@@ -33,7 +34,7 @@ export function EventsPage() {
         label="Events"
         title={<>What’s <em>on.</em></>}
         intro="Drop in for English conversation, come along for a themed night, or join us for a party."
-        artwork="special"
+        photo={photos.sharedTable}
         action={{ text: 'See upcoming events', to: '#events' }}
       />
       <section id="events" className="calendar-shell el-wrap" aria-labelledby="upcoming-events" tabIndex={-1}>

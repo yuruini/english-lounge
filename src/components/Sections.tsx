@@ -3,8 +3,9 @@ import { members } from '../data/members'
 import { contact } from '../data/contact'
 import { joinDestination } from '../data/navigation'
 import { proofPlaceholders } from '../data/partners'
+import { photos } from '../data/photos'
 import { ClosingSection } from './ClosingSection'
-import { EditorialImage } from './EditorialImage'
+import { EditorialImage, heroPhotoSizes } from './EditorialImage'
 
 const worlds = [
   { title: 'Community', description: 'Conversations become friendships. New faces become familiar.' },
@@ -53,7 +54,7 @@ export function InMotion() {
         <h2 className="el-title" id="motion-title">This is <em>EL.</em></h2>
         <p className="el-lead">Loud, quiet, awkward, unplanned, and real.</p>
       </div>
-      <EditorialImage kind="conversations" />
+      <EditorialImage photo={photos.partyGroup} sizes={heroPhotoSizes} />
     </div>
   </section>
 }

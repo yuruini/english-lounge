@@ -1,25 +1,32 @@
-export type EventPhoto = {
-  file: string // Path relative to public/, e.g. assets/images/conversations.webp
-  alt: string
-}
+import type { EventPhoto } from '../data/photos'
 
-type Artwork = 'hero' | 'conversations' | 'social' | 'special'
+const photoDirectory = `${import.meta.env.BASE_URL}assets/images/`
 
-export function EditorialImage({ kind, photo, priority = false }: {
-  kind: Artwork
-  photo?: EventPhoto | null
+export const heroPhotoSizes = '(max-width: 760px) 94vw, (max-width: 1440px) 50vw, 700px'
+
+export function Photo({ photo, sizes, className, priority = false }: {
+  photo: EventPhoto
+  sizes: string
+  className?: string
   priority?: boolean
 }) {
-  return <div className={`el-art el-art--${kind}`}>
-    {photo ? <img
-      src={`${import.meta.env.BASE_URL}${photo.file}`}
-      alt={photo.alt}
-      loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : undefined}
-    /> : <div className="el-artwork" aria-hidden="true">
-      <span className="el-artwork-first" />
-      <span className="el-artwork-second" />
-      <span className="el-artwork-mark">“</span>
-    </div>}
-  </div>
+  const source = `${photoDirectory}${photo.name}`
+
+  return <img
+    className={className}
+    src={`${source}.webp`}
+    srcSet={`${source}-640.webp 640w, ${source}.webp ${photo.width}w`}
+    sizes={sizes}
+    width={photo.width}
+    height={photo.height}
+    alt={photo.alt}
+    style={{ objectPosition: photo.position }}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchPriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+}
+
+export function EditorialImage(props: Parameters<typeof Photo>[0]) {
+  return <div className="el-art"><Photo {...props} /></div>
 }

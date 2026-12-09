@@ -4,11 +4,12 @@ import {
   Globe, Mail, MessageCircle, Minus, Music2, Plus, ScanLine, type LucideIcon,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Photo, heroPhotoSizes } from '../components/EditorialImage'
 import { contact, optionalSocialAccounts } from '../data/contact'
+import { photos } from '../data/photos'
 import './join.css'
 
 const contactAnchor = '#join-contact'
-const artwork = `${import.meta.env.BASE_URL}assets/images/el-editorial`
 
 const steps = [
   { title: 'Connect', description: 'Follow our social accounts or find us on WeChat.', link: 'Find us online', to: contactAnchor },
@@ -158,13 +159,7 @@ export function JoinPage() {
           <Link className="el-inline-link" to="/events">Explore upcoming events <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </div>
-      <figure className="join-hero-art">
-        <img src={`${artwork}-1280.webp`} srcSet={`${artwork}-640.webp 640w, ${artwork}-1280.webp 1280w`}
-          sizes="(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1440px) 48vw, 44rem"
-          width={1280} height={720} alt="English Lounge / 易言 artwork depicting a group chatting on Dalian’s waterfront"
-          fetchPriority="high" decoding="async" />
-        <figcaption>English Lounge community artwork</figcaption>
-      </figure>
+      <Photo className="join-hero-photo" photo={photos.coffeeTable} sizes={heroPhotoSizes} priority />
     </section>
 
     <section className="join-steps" aria-labelledby="join-steps-title">

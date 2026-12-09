@@ -49,21 +49,12 @@
   margin-top: .75rem;
 }
 
-.join-hero-art {
-  border-bottom: 1px solid var(--el-rule);
-}
-
-.join-hero-art img {
+.join-hero-photo {
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   background: var(--el-blue);
-}
-
-.join-hero-art figcaption {
-  padding: .7rem 0;
-  font-size: .8125rem;
-  color: var(--el-text);
-  text-align: right;
 }
 
 .join-steps,
@@ -392,11 +383,6 @@
   .join-faq-inner,
   .join-close-inner {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .join-hero img {
-    max-height: 27rem;
-    object-fit: contain;
   }
 
   .join-intro h1 {
