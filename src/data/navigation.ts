@@ -6,5 +6,4 @@ export const navigationLinks = [
   ['Collaborate', '/collaborate'],
 ] as const
 
-export const joinDestination = '/community#join'
-export const contactEmail = 'hello@englishlounge.cn'
+export const joinDestination = '/join'

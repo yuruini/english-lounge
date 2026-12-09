@@ -8,6 +8,7 @@ const titles: Record<string, string> = {
   '/community': 'Community | English Lounge Dalian',
   '/about': 'About | English Lounge Dalian',
   '/collaborate': 'Collaborate | English Lounge Dalian',
+  '/join': 'Join EL | English Lounge Dalian',
 }
 
 export function RouteEffects() {

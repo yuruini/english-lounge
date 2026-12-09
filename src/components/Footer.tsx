@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { contactEmail, navigationLinks } from '../data/navigation'
+import { contact } from '../data/contact'
+import { navigationLinks } from '../data/navigation'
 import { Wordmark } from './Wordmark'
 
 export function Footer() {
@@ -10,7 +11,7 @@ export function Footer() {
         {navigationLinks.map(([label, href]) => <Link key={href} to={href}>{label}</Link>)}
       </nav>
       <div className="el-footer-contact">
-        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
         <p>© {new Date().getFullYear()} English Lounge</p>
       </div>
     </div>

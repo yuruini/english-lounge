@@ -8,6 +8,7 @@ import { HighlightsPage } from './pages/HighlightsPage'
 import { CommunityPage } from './pages/CommunityPage'
 import { AboutPage } from './pages/AboutPage'
 import { CollaboratePage } from './pages/CollaboratePage'
+import { JoinPage } from './pages/JoinPage'
 
 const basename = import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_URL.replace(/\/$/, '')
 
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/community" element={<CommunityPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/collaborate" element={<CollaboratePage />} />
+        <Route path="/join" element={<JoinPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </main>
