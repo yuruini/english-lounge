@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { members } from '../data/members'
-import { contactEmail } from '../data/navigation'
+import { contact } from '../data/contact'
+import { joinDestination } from '../data/navigation'
 import { proofPlaceholders } from '../data/partners'
 import { ClosingSection } from './ClosingSection'
 import { EditorialImage } from './EditorialImage'
@@ -38,7 +39,7 @@ export function Worlds() {
       {worlds.map(({ title, description }) => <article className="el-row" key={title}>
         <h3 className="el-subtitle">{title}</h3>
         <p>{description}</p>
-        <Link className="el-inline-link" to="#join" aria-label={`Join EL for ${title.toLowerCase()}`}>Join EL</Link>
+        <Link className="el-inline-link" to={joinDestination} aria-label={`Join EL for ${title.toLowerCase()}`}>Join EL</Link>
       </article>)}
     </div>
   </section>
@@ -81,7 +82,7 @@ export function Collaborate() {
       </div>
       <div className="el-body">
         <p>We collaborate with people who have an idea, a point of view, or a place worth bringing to life.</p>
-        <a className="el-button" href={`mailto:${contactEmail}`}>Collaborate with us</a>
+        <a className="el-button" href={`mailto:${contact.email}`}>Collaborate with us</a>
       </div>
     </div>
   </section>
@@ -122,9 +123,9 @@ export function SocialProof() {
 
 export function FinalCTA() {
   return <ClosingSection id="join" title={<>See you <em>at EL.</em></>}
-    description="Email us to ask about joining English Lounge or to find out when we’re getting together next.">
+    description="Find out how to join English Lounge and what to expect at your first event.">
     <div className="el-actions">
-      <a className="el-button el-button--cream" href={`mailto:${contactEmail}`}>Join EL by email</a>
+      <Link className="el-button el-button--cream" to={joinDestination}>Join EL</Link>
       <Link className="el-inline-link" to="/collaborate#collaborate">Collaborate with us</Link>
     </div>
   </ClosingSection>

@@ -300,7 +300,7 @@
   letter-spacing: .12em;
 }
 
-.el-nav a[aria-current="page"] {
+.el-nav a[aria-current="page"]:not(.el-button) {
   color: var(--el-clay-deep);
   text-decoration: underline;
   text-decoration-thickness: 2px;

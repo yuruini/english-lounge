@@ -1,6 +1,6 @@
 import { Menu, X } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { joinDestination, navigationLinks } from '../data/navigation'
 import { Wordmark } from './Wordmark'
 
@@ -28,7 +28,7 @@ function Navigation() {
       </button>
       <nav id="site-navigation" className={open ? 'el-nav is-open' : 'el-nav'} aria-label="Main navigation">
         {navigationLinks.map(([label, href]) => <NavLink key={href} to={href}>{label}</NavLink>)}
-        <Link className="el-button" to={joinDestination}>Join EL</Link>
+        <NavLink className="el-button" to={joinDestination}>Join EL</NavLink>
       </nav>
     </div>
   </header>

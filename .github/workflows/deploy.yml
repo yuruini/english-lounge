@@ -28,7 +28,7 @@ jobs:
         run: cp dist/index.html dist/404.html
       - name: Add direct entries for site pages
         run: |
-          for page in about events highlights community collaborate; do
+          for page in about events highlights community collaborate join; do
             mkdir -p "dist/$page"
             cp dist/index.html "dist/$page/index.html"
           done

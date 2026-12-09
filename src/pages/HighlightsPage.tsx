@@ -2,7 +2,7 @@ import { CalendarDays, Camera, Film, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { eventCategories, eventStatuses, eventTimeZone, type CalendarEvent } from '../data/events'
 import { highlights, selectHighlights, type HighlightImage } from '../data/highlights'
-import { contactEmail } from '../data/navigation'
+import { contact } from '../data/contact'
 import { useEventCalendar } from '../hooks/useEventCalendar'
 import './highlights.css'
 
@@ -137,7 +137,7 @@ export function HighlightsPage() {
             <h2 id="highlights-partnership">Work With Us</h2>
             <p>Have an idea for a collaboration or want to sponsor a gathering in Dalian? We’d love to hear from you.</p>
           </div>
-          <a className="el-inline-link" href={`mailto:${contactEmail}`}>Get in touch</a>
+          <a className="el-inline-link" href={`mailto:${contact.email}`}>Get in touch</a>
         </section>
       </div>
     </div>
