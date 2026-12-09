@@ -1,8 +1,10 @@
 import { CalendarDays, Camera, Film, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Photo } from '../components/EditorialImage'
 import { eventCategories, eventStatuses, eventTimeZone, type CalendarEvent } from '../data/events'
 import { highlights, selectHighlights, type HighlightImage } from '../data/highlights'
 import { contact } from '../data/contact'
+import { photos } from '../data/photos'
 import { useEventCalendar } from '../hooks/useEventCalendar'
 import './highlights.css'
 
@@ -58,18 +60,12 @@ function ComingUp({ event }: { event?: CalendarEvent }) {
           ? <a className="el-button el-button--cream" href={event.detailsUrl}>Event details</a>
           : <Link className="el-button el-button--cream" to="/events#events">Explore the calendar</Link>}
       </div>
-      <figure className="highlights-spotlight-media">
+      <div className="highlights-spotlight-media">
         {event ? <HighlightPhoto image={feature?.upcomingImage ?? event.image} priority /> : (
-          <>
-            <img className="highlights-image highlights-artwork" src={mediaUrl('assets/images/el-editorial-1280.webp')}
-              srcSet={`${mediaUrl('assets/images/el-editorial-640.webp')} 640w, ${mediaUrl('assets/images/el-editorial-1280.webp')} 1280w`}
-              sizes="(max-width: 760px) 94vw, (max-width: 1440px) 56vw, 780px"
-              width={1280} height={720} alt="English Lounge / 易言, Dalian, China"
-              fetchPriority="high" decoding="async" />
-            <figcaption>English Lounge community artwork</figcaption>
-          </>
+          <Photo className="highlights-image" photo={photos.tableActivities}
+            sizes="(max-width: 760px) 94vw, (max-width: 1440px) 56vw, 780px" priority />
         )}
-      </figure>
+      </div>
     </section>
   )
 }

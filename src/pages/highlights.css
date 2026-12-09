@@ -86,17 +86,6 @@
   object-fit: cover;
 }
 
-.highlights-artwork { object-position: left; }
-
-.highlights-spotlight-media figcaption {
-  position: absolute;
-  right: .75rem;
-  bottom: .75rem;
-  padding: .3rem .6rem;
-  background: var(--el-blue);
-  font-size: .8125rem;
-}
-
 .highlights-media-placeholder {
   position: absolute;
   inset: 0;

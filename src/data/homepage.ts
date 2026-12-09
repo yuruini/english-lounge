@@ -1,4 +1,4 @@
-import type { EventPhoto } from '../components/EditorialImage'
+import { photos } from './photos'
 
 // Use null for a count that has yet to be confirmed.
 export const communityStats: {
@@ -11,11 +11,11 @@ export const communityStats: {
   foundedYear: 2024,
 }
 
-export const homepagePhotos: Record<'hero' | 'conversations' | 'social' | 'special', EventPhoto | null> = {
-  hero: null,
-  conversations: null,
-  social: null,
-  special: null,
+export const homepagePhotos = {
+  hero: photos.cafeSocial,
+  conversations: photos.cafeConversation,
+  social: photos.tableActivities,
+  special: photos.costumeNight,
 }
 
 export const experiences = [
