@@ -153,7 +153,7 @@ export function JoinPage() {
         <p className="el-kicker join-eyebrow">Join English Lounge</p>
         <h1 id="join-title">Find your <em>people.</em></h1>
         <p>English Lounge is Dalian’s English-speaking community. We bring local and international people together through weekly socials, themed conversations, and shared experiences.</p>
-        <p>Whether you’re new to Dalian, looking to meet people, or just want to enjoy speaking English outside a classroom, there’s a place for you here.</p>
+        <p>Whether you’ve just moved to Dalian or have lived here for years, come meet people outside your usual circle. You’re welcome to show up on your own, pull up a chair, and see where the conversation goes.</p>
         <div className="el-actions">
           <Link className="el-button" to={contactAnchor}>Connect with us <ArrowDown size={16} aria-hidden="true" /></Link>
           <Link className="el-inline-link" to="/events">Explore upcoming events <ArrowRight size={16} aria-hidden="true" /></Link>
