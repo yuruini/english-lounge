@@ -90,33 +90,36 @@ export function Collaborate() {
 }
 
 export function About() {
-  return <>
-    <section id="about" className="el-wrap el-panel el-split" aria-labelledby="about-title" tabIndex={-1}>
-      <h2 className="el-title" id="about-title">Our Mission</h2>
-      <p className="el-body">English Lounge brings people in Dalian together across cultures and social circles. We use English as a shared language and create opportunities for people who might never otherwise meet to get to know each other, build friendships, and feel more at home in the city they share.</p>
-    </section>
-    <section className="el-wrap el-panel" aria-labelledby="about-values-title">
-      <h2 className="el-title" id="about-values-title">Our Values</h2>
-      <ul className="el-columns el-columns--two el-panel-list" role="list">
-        <li>
-          <h3 className="el-subtitle">Make room for someone new.</h3>
-          <p>You can come on your own, speak at your own pace, and find a seat at the table.</p>
-        </li>
-        <li>
-          <h3 className="el-subtitle">Stay curious about people.</h3>
-          <p>We ask questions we genuinely want answered and listen when someone sees things differently.</p>
-        </li>
-        <li>
-          <h3 className="el-subtitle">Have fun together.</h3>
-          <p>A good question, a team game, or a shared meal can give strangers a reason to start talking.</p>
-        </li>
-        <li>
-          <h3 className="el-subtitle">Build the community together.</h3>
-          <p>Members shape EL by suggesting topics, hosting games, and helping bring events to life.</p>
-        </li>
-      </ul>
-    </section>
-  </>
+  return <section id="about" className="el-about el-mission-values" aria-labelledby="about-title" tabIndex={-1}>
+    <div className="el-wrap el-about-inner">
+      <div>
+        <p className="el-kicker">Our Mission</p>
+        <h2 className="el-title" id="about-title">English Lounge brings people in Dalian together across cultures and social circles.</h2>
+        <p className="el-about-copy">We use English as a shared language and create opportunities for people who might never otherwise meet to get to know each other, build friendships, and feel more at home in the city they share.</p>
+      </div>
+      <div>
+        <h2 className="el-kicker">Our Values</h2>
+        <ul className="el-columns el-columns--two" role="list">
+          <li>
+            <h3 className="el-subtitle">Make room for someone new.</h3>
+            <p>You can come on your own, speak at your own pace, and find a seat at the table.</p>
+          </li>
+          <li>
+            <h3 className="el-subtitle">Stay curious about people.</h3>
+            <p>We ask questions we genuinely want answered and listen when someone sees things differently.</p>
+          </li>
+          <li>
+            <h3 className="el-subtitle">Have fun together.</h3>
+            <p>A good question, a team game, or a shared meal can give strangers a reason to start talking.</p>
+          </li>
+          <li>
+            <h3 className="el-subtitle">Build the community together.</h3>
+            <p>Members shape EL by suggesting topics, hosting games, and helping bring events to life.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
 }
 
 export function SocialProof() {
