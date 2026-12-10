@@ -159,6 +159,11 @@
   padding: 1rem;
 }
 
+img.join-qr {
+  width: min(100%, 15rem);
+  padding: 0;
+}
+
 .join-qr-placeholder {
   display: grid;
   place-content: center;
@@ -394,17 +399,14 @@
   }
 
   .join-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
 }
 
 @media (max-width: 600px) {
-  .join-step-list,
-  .join-contact-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .join-step-list {
+    grid-template-columns: minmax(0, 1fr);
     row-gap: .6rem;
   }
 

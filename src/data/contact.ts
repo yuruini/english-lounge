@@ -2,8 +2,7 @@ export const contact = {
   email: 'yuruini@foxmail.com',
   wechat: {
     officialAccount: '大连易言EL英语角',
-    // Add the approved image under public/ and set this to 'assets/images/wechat-contact-qr.png'.
-    qrImage: null as string | null,
+    qrImage: 'assets/images/wechat-contact-qr.png' as string | null,
   },
   xiaohongshu: {
     searchTerm: '大连EL英语角',
